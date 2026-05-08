@@ -335,9 +335,17 @@
       if (prevBtn) prevBtn.addEventListener('click', () => this.prev());
       if (nextBtn) nextBtn.addEventListener('click', () => this.next());
 
-      // Start player immediately
-      this.started = true;
-      this.initPlayer();
+      // Wait for first user interaction to comply with browser autoplay policies
+      // Browsers block autoplay audio on new domains (like Vercel) without user gesture
+      const startOnInteraction = () => {
+        if (this.started) return;
+        this.started = true;
+        this.initPlayer();
+        document.removeEventListener('click', startOnInteraction);
+        document.removeEventListener('touchstart', startOnInteraction);
+      };
+      document.addEventListener('click', startOnInteraction);
+      document.addEventListener('touchstart', startOnInteraction, { passive: true });
     },
 
     initPlayer() {
