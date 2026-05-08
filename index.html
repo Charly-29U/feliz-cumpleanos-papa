@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="¡Feliz Cumpleaños Papá! Celebrando 46 años de amor, ejemplo y grandeza.">
+    <title>¡Feliz Cumpleaños Papá! - 46 Años 💚</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-shield">
+                <svg width="80" height="95" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 20 H60 V5 H80 V20 H100 V5 H120 V20 H140 V5 H160 V20 H180 V50 H40 Z" fill="#0B8F4D"
+                        stroke="white" stroke-width="6" />
+                    <path d="M40 50 H180 V170 C180 210 145 235 110 250 C75 235 40 210 40 170 Z" fill="#0B8F4D"
+                        stroke="white" stroke-width="6" />
+                    <path d="M55 65 H165 V165 C165 195 140 215 110 228 C80 215 55 195 55 165 Z" fill="none"
+                        stroke="white" stroke-width="4" />
+                    <text x="90" y="150" font-size="88" font-family="Arial Black, sans-serif" fill="white"
+                        font-weight="bold" text-anchor="middle">A</text>
+                    <text x="130" y="190" font-size="88" font-family="Arial Black, sans-serif" fill="white"
+                        font-weight="bold" text-anchor="middle">N</text>
+                </svg>
+            </div>
+            <p class="preloader-text">Preparando algo especial para ti...</p>
+            <div class="preloader-bar">
+                <div class="preloader-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Love Button -->
+    <button id="floating-btn" class="floating-btn" aria-label="Te amamos papá">
+        💚 Te amamos papá 💚
+    </button>
+
+    <!-- YouTube Player (hidden) -->
+    <div id="yt-player-wrap" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none">
+        <div id="yt-player"></div>
+    </div>
+
+    <!-- Music Player Widget -->
+    <div class="music-player" id="music-player">
+        <div class="mp-header">
+            <div class="mp-eq" id="mp-eq">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="mp-info">
+                <p class="mp-now">🎵 Música dedicada con amor para papá 💚</p>
+                <p class="mp-title" id="mp-title">Toca para reproducir</p>
+            </div>
+        </div>
+        <div class="mp-progress">
+            <div class="mp-bar" id="mp-bar"></div>
+        </div>
+        <div class="mp-controls">
+            <button class="mp-btn" id="mp-prev" aria-label="Anterior">⏮</button>
+            <button class="mp-btn mp-play" id="mp-play" aria-label="Play">▶</button>
+            <button class="mp-btn" id="mp-next" aria-label="Siguiente">⏭</button>
+        </div>
+    </div>
+
+    <!-- Global Particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-layers">
+            <div class="hero-radial"></div>
+            <div class="hero-rays"></div>
+            <div class="hero-noise"></div>
+        </div>
+        <div class="hero-content">
+            <div class="shield-container" id="shield">
+                <div class="shield-pulse"></div>
+                <div class="shield-pulse shield-pulse-2"></div>
+                <svg class="shield-svg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Parte superior tipo castillo -->
+                    <path d="M40 20 H60 V5 H80 V20 H100 V5 H120 V20 H140 V5 H160 V20 H180 V50 H40 Z" fill="#0B8F4D"
+                        stroke="white" stroke-width="6" />
+                    <!-- Escudo principal -->
+                    <path d="M40 50 H180 V170 C180 210 145 235 110 250 C75 235 40 210 40 170 Z" fill="#0B8F4D"
+                        stroke="white" stroke-width="6" />
+                    <!-- Bordes internos -->
+                    <path d="M55 65 H165 V165 C165 195 140 215 110 228 C80 215 55 195 55 165 Z" fill="none"
+                        stroke="white" stroke-width="4" />
+                    <!-- Letras A y N en diagonal superpuestas -->
+                    <text x="90" y="150" font-size="88" font-family="Arial Black, sans-serif" fill="white"
+                        font-weight="bold" text-anchor="middle">A</text>
+                    <text x="130" y="190" font-size="88" font-family="Arial Black, sans-serif" fill="white"
+                        font-weight="bold" text-anchor="middle">N</text>
+                </svg>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-line1 anim-up">¡Feliz Cumpleaños</span>
+                <span class="hero-line2 anim-up d2">Papá!</span>
+            </h1>
+            <p class="hero-sub anim-up d3">46 años de amor, ejemplo y grandeza</p>
+            <div class="hero-divider anim-up d4"></div>
+            <a href="#emotional" class="hero-scroll anim-up d5">
+                <span>Descubre tu sorpresa</span>
+                <div class="scroll-chevron">
+                    <span></span><span></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== EMOTIONAL ===================== -->
+    <section id="emotional" class="section-emotional">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">♥ Palabras del corazón</span>
+                <h2 class="section-heading">Para el Mejor Papá del Mundo</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="emo-grid">
+                <div class="emo-card glass reveal" data-delay="0">
+                    <div class="emo-icon-wrap"><span class="emo-icon">🌟</span></div>
+                    <h3>Lo Importante que eres</h3>
+                    <p>Eres el pilar inquebrantable de nuestra familia. Cada decisión que tomas, cada sacrificio
+                        silencioso que haces, construye el mundo seguro en el que crecimos. Sin ti, nada de lo que somos
+                        sería posible.</p>
+                    <div class="card-shine"></div>
+                </div>
+                <div class="emo-card glass reveal" data-delay="1">
+                    <div class="emo-icon-wrap"><span class="emo-icon">💎</span></div>
+                    <h3>Lo Maravilloso que eres</h3>
+                    <p>Tu sonrisa ilumina los días más grises. Tu risa es la melodía favorita de nuestro hogar. Cada
+                        momento a tu lado es un regalo que atesoramos con todo el corazón.</p>
+                    <div class="card-shine"></div>
+                </div>
+                <div class="emo-card glass reveal" data-delay="2">
+                    <div class="emo-icon-wrap"><span class="emo-icon">⭐</span></div>
+                    <h3>Lo Especial que eres</h3>
+                    <p>No existe otro papá como tú en todo el universo. Tu forma de amar, de proteger, de enseñar con el
+                        ejemplo… eres único e irrepetible. Dios nos bendijo con el padre más especial.</p>
+                    <div class="card-shine"></div>
+                </div>
+                <div class="emo-card glass reveal" data-delay="3">
+                    <div class="emo-icon-wrap"><span class="emo-icon">🔥</span></div>
+                    <h3>Lo Influyente que eres</h3>
+                    <p>Cada valor que nos enseñaste, cada consejo, cada palabra de aliento ha formado quienes somos hoy.
+                        Tu influencia trasciende generaciones. Eres nuestro héroe y guía eterno.</p>
+                    <div class="card-shine"></div>
+                </div>
+                <div class="emo-card emo-card-full glass reveal" data-delay="4">
+                    <div class="emo-icon-wrap"><span class="emo-icon">💚</span></div>
+                    <h3>La Gran Persona que eres</h3>
+                    <p>46 años de vida no son solo números, son 46 años de entrega absoluta, de amor incondicional, de
+                        manos trabajadoras que nunca se detuvieron. Eres el ejemplo vivo de que un padre puede ser
+                        también el mejor amigo, el consejero más sabio y el abrazo más cálido del mundo. Gracias por
+                        cada madrugada, cada esfuerzo, cada lágrima que secaste y cada sueño que nos ayudaste a
+                        alcanzar.</p>
+                    <div class="card-shine"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PASSIONS ===================== -->
+    <section id="passions" class="section-passions">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">⚡ Lo que te apasiona</span>
+                <h2 class="section-heading">Tus Pasiones</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="passions-grid">
+                <div class="passion-card reveal" data-delay="0">
+                    <div class="passion-card-bg nacional-bg"></div>
+                    <div class="passion-card-content">
+                        <div class="passion-badge">⚽</div>
+                        <h3>Atlético Nacional</h3>
+                        <p class="passion-tagline">💚 Hincha de corazón 🤍</p>
+                        <div class="passion-stats">
+                            <div class="p-stat"><strong>17</strong><span>Ligas</span></div>
+                            <div class="p-stat"><strong>2</strong><span>Libertadores</span></div>
+                            <div class="p-stat"><strong>∞</strong><span>Pasión</span></div>
+                        </div>
+                        <p class="passion-desc">Desde siempre, tu sangre es verde. El Rey de Copas vive en tu corazón, y
+                            cada gol lo celebras como si fuera el primero. ¡Nacional es una forma de vivir!</p>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="passion-card reveal" data-delay="1">
+                    <div class="passion-card-bg volley-bg"></div>
+                    <div class="passion-card-content">
+                        <div class="passion-badge">🏐</div>
+                        <h3>Voleibol</h3>
+                        <p class="passion-tagline">🏐 Jugador apasionado 🏆</p>
+                        <div class="passion-stats">
+                            <div class="p-stat"><strong>46</strong><span>Años</span></div>
+                            <div class="p-stat"><strong>💪</strong><span>Fuerza</span></div>
+                            <div class="p-stat"><strong>🔝</strong><span>Nivel</span></div>
+                        </div>
+                        <p class="passion-desc">En la cancha eres imparable. Tu pasión por el vóley demuestra que la
+                            edad es solo un número. Cada remate, cada jugada, lleva tu sello de dedicación y entrega
+                            total.</p>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== RECUERDOS JUNTOS ===================== -->
+    <section id="gallery" class="section-gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">📸 Momentos especiales</span>
+                <h2 class="section-heading">Recuerdos Juntos</h2>
+                <p class="section-sub">Cada foto es un tesoro, cada momento es eterno</p>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="carousel-wrapper reveal">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-track" id="carousel-track">
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto.png')"></div><div class="slide-caption">Momentos juntos 💚</div></div>
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto2.png')"></div><div class="slide-caption">Celebraciones 🎉</div></div>
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto3.png')"></div><div class="slide-caption">Aventuras inolvidables ✨</div></div>
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto4.png')"></div><div class="slide-caption">Amor incondicional 💕</div></div>
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto5.png')"></div><div class="slide-caption">Siempre juntos 🤗</div></div>
+                        <div class="carousel-slide"><div class="slide-img" style="background-image:url('Foto6.png')"></div><div class="slide-caption">Recuerdos eternos 🌟</div></div>
+                    </div>
+                </div>
+                <button class="car-btn car-prev" id="carousel-prev" aria-label="Anterior">‹</button>
+                <button class="car-btn car-next" id="carousel-next" aria-label="Siguiente">›</button>
+                <div class="car-dots" id="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== RECUERDOS FAMILIARES ===================== -->
+    <section id="familia" class="section-gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">👨‍👩‍👧‍👦 Nuestra familia</span>
+                <h2 class="section-heading">Recuerdos Familiares</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="mini-gallery reveal">
+                <div class="mini-item"><img src="Flia1.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">💚</div></div>
+                <div class="mini-item"><img src="Flia2.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">⭐</div></div>
+                <div class="mini-item"><img src="Flia3.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">💎</div></div>
+                <div class="mini-item"><img src="Flia4.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">🌟</div></div>
+                <div class="mini-item"><img src="Flia5.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">💕</div></div>
+                <div class="mini-item"><img src="Flia6.png" alt="Recuerdo familiar" loading="lazy"><div class="mini-over">✨</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== LA MEJOR PAREJA ===================== -->
+    <section id="pareja" class="section-gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">💚 Amor verdadero</span>
+                <h2 class="section-heading">La Mejor Pareja</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="pareja-content reveal">
+                <div class="pareja-photo">
+                    <img src="mejorpareja.png" alt="La mejor pareja" loading="lazy">
+                </div>
+                <div class="pareja-video">
+                    <video autoplay loop muted playsinline>
+                        <source src="mejor_P.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CAKE ===================== -->
+    <section id="cake" class="section-cake">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">🎂 Celebración</span>
+                <h2 class="section-heading">Tu Pastel Especial</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="cake-stage reveal">
+                <div class="cake-glow"></div>
+                <div class="cake-wrapper">
+                    <div class="candles" id="candles">
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle big">
+                            <div class="flame flame-big"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                    <div class="cake-body">
+                        <div class="cake-tier tier-1">
+                            <div class="cake-num">46</div>
+                        </div>
+                        <div class="cake-tier tier-2">
+                            <span>⚽</span><span>🏐</span><span>💚</span><span>⚽</span><span>🏐</span><span>💚</span>
+                        </div>
+                        <div class="cake-tier tier-3">
+                            <div class="stripe s-green"></div>
+                            <div class="stripe s-white"></div>
+                            <div class="stripe s-green"></div>
+                        </div>
+                        <div class="cake-plate"></div>
+                    </div>
+                    <div class="cake-flowers">🌿 🤍 💚 🌿 🤍 💚 🌿 🤍</div>
+                </div>
+                <button class="blow-btn" id="blow-btn">🎉 Sopla las velas 🎉</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FINAL ===================== -->
+    <section id="final" class="section-final">
+        <div class="container">
+            <div class="final-wrap reveal">
+                <div class="final-sparkles">✦ ✦ ✦</div>
+                <h2 class="final-title">Gracias por Todo, Papá</h2>
+                <div class="final-message glass">
+                    <p>Papá, hoy celebramos no solo un año más de vida, sino <strong>46 años de amor
+                            inquebrantable</strong>, de sacrificios silenciosos, de madrugadas interminables y de un
+                        corazón que nunca dejó de latir por nosotros.</p>
+                    <p>Gracias por ser nuestro <strong>refugio en la tormenta</strong>, nuestra <strong>luz en la
+                            oscuridad</strong> y nuestra <strong>fuerza cuando todo parecía imposible</strong>. Cada
+                        logro que alcanzamos lleva tu nombre grabado, porque sin tu ejemplo, nada de esto sería posible.
+                    </p>
+                    <p>Que este nuevo año te traiga toda la <strong>felicidad</strong> que mereces, toda la
+                        <strong>salud</strong> del mundo y todo el <strong>amor</strong> que tu gran corazón puede
+                        recibir.</p>
+                    <p class="final-quote">"No hay superhéroe más grande que un padre que lo da todo por su familia."
+                    </p>
+                </div>
+                <div class="final-sign">
+                    <p class="sign-txt">Con todo nuestro amor,</p>
+                    <p class="sign-name">Tu Familia 💚🤍🖤</p>
+                </div>
+                <div class="final-hearts"><span>💚</span><span>🤍</span><span>💚</span><span>🤍</span><span>💚</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Hecho con 💚 para el mejor papá del mundo</p>
+        <p class="footer-yr">Mayo 2026</p>
+    </footer>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
